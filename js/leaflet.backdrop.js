@@ -38,19 +38,11 @@
     static defaultOptions = {
       baseLayers: null
     };
-/*
-    initialize: function (map, options) {
+
+    constructor(map, options) {
+      super(options);
       this._map = map;
       L.Util.setOptions(this, options);
-
-      this._map.on({
-        'zoomend': this._update
-      }, this);
-    },
-*/
-    constructor() {
-      super();
-      // this._map??
       this._map.on({
         'zoomend': this._update
       }, this);
@@ -78,7 +70,6 @@
       }
     }
   };
-  L.SwitchLayerManager = SwitchLayerManager;
 
   Backdrop.behaviors.leaflet = {
     attach:function (context, backdropSettings) {

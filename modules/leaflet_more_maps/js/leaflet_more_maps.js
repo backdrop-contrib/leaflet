@@ -4,7 +4,7 @@
 
   Backdrop.leaflet.create_layer = function(layer, key) {
     if (layer.type === 'quad') {
-      var mapLayer = L.tileLayerQuad(layer.urlTemplate, layer.options);
+      var mapLayer = new L.TileLayerQuad(layer.urlTemplate, layer.options);
       mapLayer._leaflet_id = key;
       mapLayer._type = 'quad';
       return mapLayer;
@@ -18,11 +18,12 @@
 class TileLayerQuad extends L.TileLayer {
 
   getTileUrl(tilePoint) {
-
-    return L.Util.template(this._url, L.extend({
+    let options = {
       s: this._getSubdomain(tilePoint),
       q: this._xyzToQuad(tilePoint.x, tilePoint.y, this._getZoomForUrl())
-    }, this.options));
+    };
+
+    return L.Util.template(this._url, Object.assign(options, this.options));
   }
 
   /** Convert xyz tile coordinates to a single quadtree key string.
