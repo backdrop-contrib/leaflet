@@ -17,3 +17,6 @@ The additional Leaflet plugins this module ships with have been forked from:
 
 - License [MIT License](https://github.com/pwldp/leaflet.viewcenter/blob/master/LICENSE)
 - by [Dariusz Pawlak](https://github.com/pwldp)
+
+None of those appears to be maintained, so forking was the only option for
+compatibility with Leaflet v2.
