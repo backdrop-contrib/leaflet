@@ -17,6 +17,9 @@
   color: inherit;
   background-color: inherit;
 }
+.leaflet-control-layers-list {
+  background-color: inherit;
+}
 .field-type-geofield.field-label-inline {
   display: flex;
 }
