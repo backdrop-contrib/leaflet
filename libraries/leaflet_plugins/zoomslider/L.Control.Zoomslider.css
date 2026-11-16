@@ -1,0 +1,56 @@
+/** Slider **/
+.leaflet-control-zoomslider-wrap {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  background-color: #fff;
+  border-bottom: 1px solid #ccc;
+}
+.leaflet-control-zoomslider-body {
+  width: 2px;
+  border: solid #fff;
+  border-width: 0px 9px 0px 9px;
+  background-color: black;
+  margin: 0 auto;
+}
+.leaflet-control-zoomslider-knob {
+  position: relative;
+  width: 16px;
+  height: 8px;
+  background-color: #efefef;
+  border-radius: 2px;
+  border: 1px solid #000;
+  margin-left: -8px;
+}
+.leaflet-control-zoomslider-body:hover {
+  cursor: pointer;
+}
+.leaflet-control-zoomslider-knob:hover {
+  cursor: default;
+}
+
+.leaflet-dragging .leaflet-control-zoomslider,
+.leaflet-dragging .leaflet-control-zoomslider-wrap,
+.leaflet-dragging .leaflet-control-zoomslider-body,
+.leaflet-dragging .leaflet-control-zoomslider a,
+.leaflet-dragging .leaflet-control-zoomslider a.leaflet-control-zoomslider-disabled,
+.leaflet-dragging .leaflet-control-zoomslider-knob:hover  {
+  cursor: move;
+}
+
+/** Leaflet Zoom Styles **/
+.leaflet-container .leaflet-control-zoomslider {
+  margin-left: 10px;
+  margin-top: 10px;
+}
+.leaflet-control-zoomslider a {
+  display: grid;
+  place-items: center;
+}
+.leaflet-control-zoomslider a:hover {
+  background-color: #f4f4f4;
+}
+.leaflet-control-zoomslider a.leaflet-control-zoomslider-disabled {
+  cursor: default;
+  color: #bbb;
+  background-color: #f4f4f4;
+}

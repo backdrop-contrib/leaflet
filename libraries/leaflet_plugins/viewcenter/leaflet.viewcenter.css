@@ -1,0 +1,4 @@
+.leaflet-control .leaflet-control-view-center {
+  display: grid;
+  place-items: center;
+}

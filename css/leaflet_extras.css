@@ -4,34 +4,6 @@
  */
 
 /* More robust zoomslider styles re different themes */
-.leaflet-touch .leaflet-bar {
-  border-width: 3px;
-  border-color: #00000034;
-}
-.leaflet-control .leaflet-control-zoomslider-in::after {
-  content: "+";
-}
-.leaflet-control .leaflet-control-zoomslider-out::after {
-  content: "-";
-}
-.leaflet-control .leaflet-control-zoomslider-in,
-.leaflet-control .leaflet-control-zoomslider-out {
-  font-size: 1.5rem;
-  font-family: monospace;
-  position: relative;
-  transform: none;
-  transition: none;
-  position: static;
-}
-.leaflet-control .leaflet-control-zoomslider-in::after,
-.leaflet-control .leaflet-control-zoomslider-out::after {
-  display: block;
-  width: 100%;
-  border: none;
-  color: #555;
-  position: static;
-  transition: none;
-}
 .leaflet-control .leaflet-control-zoomslider-body {
   box-sizing: content-box;
   background-color: #555;
@@ -40,6 +12,10 @@
   margin: 0 !important;
   left: -8px;
   box-sizing: content-box;
+}
+.coord-control-popover pre {
+  color: inherit;
+  background-color: inherit;
 }
 .field-type-geofield.field-label-inline {
   display: flex;

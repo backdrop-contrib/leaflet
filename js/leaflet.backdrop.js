@@ -7,45 +7,38 @@
 
   // Zoomswitch method cribbed liberally from:
   // http://www.makina-corpus.org/blog/leaflet-zoom-switcher
-  L.TileLayerZoomSwitch = L.TileLayer.extend({
-    includes: L.Evented.prototype,
-    options: {
+  class TileLayerZoomSwitch extends L.TileLayer {
+    static defaultOptions = {
       // switchZoomUnder: when zoom < switchZoomUnder, then switch to switchLayer
       switchZoomUnder: -1,
       // switchZoomAbove: when zoom >= switchZoomAbove, then switch to switchLayer
       switchZoomAbove: -1,
       switchLayer: null
-    },
-    setSwitchLayer: function (layer) {
+    }
+    setSwitchLayer(layer) {
       this.options.switchLayer = layer;
-    },
-    getSwitchZoomUnder: function () {
+    }
+    getSwitchZoomUnder() {
       return this.options.switchZoomUnder;
-    },
-    getSwitchZoomAbove: function () {
+    }
+    getSwitchZoomAbove() {
       return this.options.switchZoomAbove;
-    },
-    getSwitchLayer: function () {
+    }
+    getSwitchLayer() {
       return this.options.switchLayer;
     }
-  });
-
-  /**
-   * Obviously not in use here, but keep it for bc.
-   */
-  L.tileLayerZoomSwitch = function (url, options) {
-    return new L.TileLayerZoomSwitch(url, options);
   };
+  L.TileLayerZoomSwitch = TileLayerZoomSwitch;
 
   /**
    * SwitchLayerManager is a custom class for managing base layer automatic
    * switching according to the current zoom level
    */
-  const SwitchLayerManager = L.Class.extend({
-    _map: null,
-    options: {
+  class SwitchLayerManager extends L.Class {
+    static defaultOptions = {
       baseLayers: null
-    },
+    };
+/*
     initialize: function (map, options) {
       this._map = map;
       L.Util.setOptions(this, options);
@@ -54,7 +47,16 @@
         'zoomend': this._update
       }, this);
     },
-    _update: function (e) {
+*/
+    constructor() {
+      super();
+      // this._map??
+      this._map.on({
+        'zoomend': this._update
+      }, this);
+    }
+
+    _update(e) {
       var zoom = this._map.getZoom();
       for (let i in this.options.baseLayers) {
         var curBL = this.options.baseLayers[i];
@@ -75,7 +77,8 @@
         }
       }
     }
-  });
+  };
+  L.SwitchLayerManager = SwitchLayerManager;
 
   Backdrop.behaviors.leaflet = {
     attach:function (context, backdropSettings) {
@@ -97,15 +100,12 @@
         // might be missing in edge cases.
         let controls = (this.mapControls) ? this.mapControls : {};
         let settings = {};
-        if (controls.ControlFullscreen) {
-          settings.fullscreenControl = true;
-        }
         // load a settings object with all of our map settings
         for (let setting in this.map.settings) {
           settings[setting] = this.map.settings[setting];
         }
         if (controls.ControlZoomslider) {
-          settings.zoomControl = false; // replaced by L.Control.Zoomslider
+          settings.zoomControl = false; // replaced by L.ZoomsliderControl
         }
 
         // Workaround for Safari bug.
@@ -173,42 +173,35 @@
 
         // add layer switcher
         if (this.map.settings.layerControl) {
-          lMap.addControl(new L.Control.Layers(layers, overlays));
+          lMap.addControl(new L.LayersControl(layers, overlays));
         }
 
         // add scale control //+
         if (controls.ControlScale) {
           // @todo Evaluate options for dynamic options (imperial).
-          let scaleControl = new L.Control.Scale({imperial: false});
+          let scaleControl = new L.ScaleControl({imperial: false});
           lMap.scaleControl = scaleControl;
           lMap.addControl(scaleControl);
+        }
+        if (controls.ControlFullscreen) {
+          new L.FullscreenControl().addTo(lMap);
         }
 
         // add Zoomslider control //+
         if (controls.ControlZoomslider) {
-          let zoomsliderControl = new L.Control.Zoomslider();
+          let zoomsliderControl = new L.ZoomsliderControl();
           lMap.zoomsliderControl = zoomsliderControl;
           lMap.addControl(zoomsliderControl);
         }
 
         // Small box with lat/lon coordinates of mouse click event on map.
         if (controls.ControlCoordinates) {
-          let c = new L.Control.Coordinates({
+          let c = new L.CoordinatesControl({
             promptText: Backdrop.t('Press Ctrl+C to copy coordinates'),
             precision: 5
           });
           lMap.coordinatesControl = c;
           c.addTo(lMap);
-          lMap.on('click', function(e) {
-            c.setCoordinates(e);
-            // Hide the coordinates box again after 4 seconds.
-            if (typeof this.hideTimer !== 'undefined') {
-              clearTimeout(this.hideTimer);
-            }
-            this.hideTimer = window.setTimeout(function() {
-              c._container.classList.add('hidden');
-            }, 4000);
-          });
         }
 
         let zoom = this.map.settings.zoom ? this.map.settings.zoom : this.map.settings.zoomDefault;
@@ -252,7 +245,7 @@
           // Depending on zoom settings, we need either that, or the
           // automatically determined value.
           let zoomInitial = this.map.settings.zoom ? zoom : lMap.zoom;
-          let viewCenter = new L.Control.ViewCenter({
+          let viewCenter = new L.ViewCenterControl({
             position: 'topleft',
             title: Backdrop.t('Back to the starting point'),
             forceSeparateButton: true,
@@ -480,34 +473,35 @@
         lMarker = new L.Marker(latLng, {icon:icon});
       }
       else if (marker.icon) {
-        let icon = new L.Icon({iconUrl: marker.icon.iconUrl});
-
+        const iconOptions = {iconUrl: marker.icon.iconUrl};
         // override applicable marker defaults
-        if (marker.icon.iconSize) {
-          icon.options.iconSize = new L.Point(parseInt(marker.icon.iconSize.x, 10), parseInt(marker.icon.iconSize.y, 10));
+        if (marker.icon.iconSize && marker.icon.iconSize.x) {
+          iconOptions.iconSize = new L.Point(parseInt(marker.icon.iconSize.x, 10), parseInt(marker.icon.iconSize.y, 10));
         }
-        if (marker.icon.iconAnchor) {
-          icon.options.iconAnchor = new L.Point(parseFloat(marker.icon.iconAnchor.x), parseFloat(marker.icon.iconAnchor.y));
+        if (marker.icon.iconAnchor && marker.icon.iconAnchor.x) {
+          iconOptions.iconAnchor = new L.Point(parseFloat(marker.icon.iconAnchor.x), parseFloat(marker.icon.iconAnchor.y));
         }
-        if (marker.icon.popupAnchor) {
-          icon.options.popupAnchor = new L.Point(parseFloat(marker.icon.popupAnchor.x), parseFloat(marker.icon.popupAnchor.y));
+        if (marker.icon.popupAnchor && marker.icon.popupAnchor.x) {
+          iconOptions.popupAnchor = new L.Point(parseFloat(marker.icon.popupAnchor.x), parseFloat(marker.icon.popupAnchor.y));
         }
         if (marker.icon.shadowUrl !== undefined) {
-          icon.options.shadowUrl = marker.icon.shadowUrl;
+          iconOptions.shadowUrl = marker.icon.shadowUrl;
         }
-        if (marker.icon.shadowSize) {
-          icon.options.shadowSize = new L.Point(parseInt(marker.icon.shadowSize.x, 10), parseInt(marker.icon.shadowSize.y, 10));
+        if (marker.icon.shadowSize && marker.icon.shadowSize.x) {
+          iconOptions.shadowSize = new L.Point(parseInt(marker.icon.shadowSize.x, 10), parseInt(marker.icon.shadowSize.y, 10));
         }
-        if (marker.icon.shadowAnchor) {
-          icon.options.shadowAnchor = new L.Point(parseInt(marker.icon.shadowAnchor.x, 10), parseInt(marker.icon.shadowAnchor.y, 10));
+        if (marker.icon.shadowAnchor && marker.icon.shadowAnchor.x) {
+          iconOptions.shadowAnchor = new L.Point(parseInt(marker.icon.shadowAnchor.x, 10), parseInt(marker.icon.shadowAnchor.y, 10));
         }
         if (marker.icon.zIndexOffset) {
-          icon.options.zIndexOffset = marker.icon.zIndexOffset;
+          iconOptions.zIndexOffset = marker.icon.zIndexOffset;
         }
         if (marker.icon.className) {
-          icon.options.className = marker.icon.className;
+          iconOptions.className = marker.icon.className;
         }
-        var options = {icon:icon};
+        const icon = new L.Icon(iconOptions);
+
+        const options = {icon: icon};
         if (marker.zIndexOffset) {
           options.zIndexOffset = marker.zIndexOffset;
         }

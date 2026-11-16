@@ -1,18 +1,12 @@
 # Leaflet plugins
 
-The additional Leaflet plugins this module ships with are:
+The additional Leaflet plugins this module ships with have been forked from:
 
 ## Leaflet.zoomslider
 
 - License [BSD-2-Clause](https://github.com/kartena/Leaflet.zoomslider/blob/master/LICENSE)
 - by [kartena](https://github.com/kartena)
 - Version 0.7.1
-
-## Leaflet.fullscreen
-
-- License [ISC License](https://github.com/Leaflet/Leaflet.fullscreen/blob/gh-pages/LICENSE)
-- by [Leaflet](https://github.com/Leaflet)
-- Version 1.0.2
 
 ## Leaflet Coordinates Control
 

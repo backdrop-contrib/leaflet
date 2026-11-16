@@ -15,15 +15,15 @@
 
 })(jQuery);
 
-L.TileLayerQuad = L.TileLayer.extend({
+class TileLayerQuad extends L.TileLayer {
 
-  getTileUrl: function(tilePoint) {
+  getTileUrl(tilePoint) {
 
     return L.Util.template(this._url, L.extend({
       s: this._getSubdomain(tilePoint),
       q: this._xyzToQuad(tilePoint.x, tilePoint.y, this._getZoomForUrl())
     }, this.options));
-  },
+  }
 
   /** Convert xyz tile coordinates to a single quadtree key string.
    *
@@ -31,7 +31,7 @@ L.TileLayerQuad = L.TileLayer.extend({
    *
    * Adapted from http://msdn.microsoft.com/en-us/library/bb259689.aspx
    */
-  _xyzToQuad: function(x, y, zoom) {
+  _xyzToQuad(x, y, zoom) {
     var quadKey = '', digit, mask;
     for (var z = zoom; z > 0; z--) {
       digit = 0;
@@ -48,8 +48,5 @@ L.TileLayerQuad = L.TileLayer.extend({
     }
     return quadKey;
   }
-});
-
-L.tileLayerQuad = function(urlTemplate, options) {
-  return new L.TileLayerQuad(urlTemplate, options);
 };
+L.TileLayerQuad = TileLayerQuad;

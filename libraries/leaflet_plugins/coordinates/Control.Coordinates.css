@@ -1,0 +1,30 @@
+.leaflet-control-coordinates {
+  background: #fff;
+  color: #000;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+.leaflet-control-coordinates.hidden {
+  display: none;
+}
+.leaflet-control-coordinates-lng {
+  padding-left: 5px;
+}
+dialog.coord-control-popover {
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+  padding: .5em 1.5em 1.5em;
+  box-shadow: 0 5px 10px #0004;
+}
+dialog.coord-control-popover div {
+  text-align: end;
+}
+.coord-control-popover button {
+  color: #000;
+  background: #eee;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  padding: .5em 1em;
+}

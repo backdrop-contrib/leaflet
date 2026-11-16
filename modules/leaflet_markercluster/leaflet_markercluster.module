@@ -9,26 +9,21 @@
  */
 function leaflet_markercluster_library_info() {
 
-  $path = backdrop_get_path('module', 'leaflet') . '/libraries/leaflet_markercluster/dist';
+  $path = backdrop_get_path('module', 'leaflet') . '/libraries/leaflet_markercluster';
   $libraries['leaflet_markercluster'] = array(
     'title' => 'Leaflet Markercluster',
-    'version' => '1.5.3',
+    'version' => '2.0.0-beta.2',
     'js' => array(
       array(
         'type' => 'file',
-        'data' => "$path/leaflet.markercluster.js",
+        'data' => "$path/leaflet.markercluster-global.js",
         'group' => JS_LIBRARY,
         'weight' => 1,
       ),
     ),
     'css' => array(
-      "$path/MarkerCluster.css" => array(
-        'type' => 'file',
-        'media' => 'screen',
-      ),
       "$path/MarkerCluster.Default.css" => array(
         'type' => 'file',
-        'media' => 'screen',
       ),
     ),
   );
