@@ -20,6 +20,9 @@
 .leaflet-control-layers-list {
   background-color: inherit;
 }
+.leaflet-marker-icon.marker-cluster span {
+  color: #000;
+}
 .field-type-geofield.field-label-inline {
   display: flex;
 }
