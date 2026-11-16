@@ -20,7 +20,7 @@ class TileLayerQuad extends L.TileLayer {
   getTileUrl(tilePoint) {
     let options = {
       s: this._getSubdomain(tilePoint),
-      q: this._xyzToQuad(tilePoint.x, tilePoint.y, this._getZoomForUrl())
+      q: this._xyzToQuad(tilePoint.x, tilePoint.y, tilePoint.z)
     };
 
     return L.Util.template(this._url, Object.assign(options, this.options));
