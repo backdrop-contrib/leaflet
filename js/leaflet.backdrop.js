@@ -463,7 +463,7 @@
         }
         lMarker = new L.Marker(latLng, {icon:icon});
       }
-      else if (marker.icon) {
+      else if (marker.icon && marker.icon.iconUrl) {
         const iconOptions = {iconUrl: marker.icon.iconUrl};
         // override applicable marker defaults
         if (marker.icon.iconSize && marker.icon.iconSize.x) {
