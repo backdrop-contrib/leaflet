@@ -458,7 +458,7 @@
         if (marker.icon.iconSize) {
           icon.options.iconSize = new L.Point(parseInt(marker.icon.iconSize.x, 10), parseInt(marker.icon.iconSize.y, 10));
         }
-        if (marker.icon.iconAnchor) {
+        if (marker.icon.iconAnchor && marker.icon.iconAnchor.x && marker.icon.iconAnchor.y) {
           icon.options.iconAnchor = new L.Point(parseFloat(marker.icon.iconAnchor.x), parseFloat(marker.icon.iconAnchor.y));
         }
         lMarker = new L.Marker(latLng, {icon:icon});
