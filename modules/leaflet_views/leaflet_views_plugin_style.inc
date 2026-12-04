@@ -355,7 +355,7 @@ class leaflet_views_plugin_style extends views_plugin_style {
           if ($name_field) {
             foreach ($points as &$point) {
               if (isset($this->rendered_fields[$id][$name_field])) {
-                $point['label'] = htmlspecialchars_decode(strip_tags($this->rendered_fields[$id][$name_field]));
+                $point['label'] = strip_tags(htmlspecialchars_decode($this->rendered_fields[$id][$name_field]));
               }
               if ($entity !== FALSE) {
                 $point['entity'] = $entity;
