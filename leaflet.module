@@ -29,7 +29,7 @@ function leaflet_library_info() {
 
   $libraries['leaflet'] = array(
     'title' => t('Leaflet JavaScript Library'),
-    'version' => '2.0.0-beta.5',
+    'version' => '2.0.0-beta.6',
     'website' => 'https://leafletjs.com/',
     'js' => array(
       $library_path . 'leaflet-global.js' => array(
