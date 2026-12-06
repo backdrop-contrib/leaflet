@@ -479,23 +479,23 @@
         }
         lMarker = new L.Marker(latLng, {icon:icon});
       }
-      else if (marker.icon) {
+      else if (marker.icon && marker.icon.iconUrl) {
         let icon = new L.Icon({iconUrl: marker.icon.iconUrl});
 
         // override applicable marker defaults
-        if (marker.icon.iconSize) {
+        if (marker.icon.iconSize && marker.icon.iconSize.x) {
           icon.options.iconSize = new L.Point(parseInt(marker.icon.iconSize.x, 10), parseInt(marker.icon.iconSize.y, 10));
         }
-        if (marker.icon.iconAnchor) {
+        if (marker.icon.iconAnchor && marker.icon.iconAnchor.x) {
           icon.options.iconAnchor = new L.Point(parseFloat(marker.icon.iconAnchor.x), parseFloat(marker.icon.iconAnchor.y));
         }
-        if (marker.icon.popupAnchor) {
+        if (marker.icon.popupAnchor && marker.icon.popupAnchor.x) {
           icon.options.popupAnchor = new L.Point(parseFloat(marker.icon.popupAnchor.x), parseFloat(marker.icon.popupAnchor.y));
         }
         if (marker.icon.shadowUrl !== undefined) {
           icon.options.shadowUrl = marker.icon.shadowUrl;
         }
-        if (marker.icon.shadowSize) {
+        if (marker.icon.shadowSize && marker.icon.shadowSize.x) {
           icon.options.shadowSize = new L.Point(parseInt(marker.icon.shadowSize.x, 10), parseInt(marker.icon.shadowSize.y, 10));
         }
         if (marker.icon.shadowAnchor) {
