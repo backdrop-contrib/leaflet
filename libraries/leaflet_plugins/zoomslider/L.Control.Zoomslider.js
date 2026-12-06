@@ -220,21 +220,6 @@
     }
   };
 
-// This is all it takes to get v1 compat... @todo remove
-if (L.version.startsWith('1.')) {
-  // Otherwise no option defaults...
-  Zoomslider.prototype.options = Object.create(Zoomslider.defaultOptions);
-  // Mouse vs Pointer.
-  Zoomslider.prototype._onSliderClick = function (e) {
-    let first = (e.touches && e.touches.length === 1 ? e.touches[0] : e),
-      y = L.DomEvent.getMousePosition(first, this._ui.body).y;
-
-    this._knob.setPosition(y);
-    this._updateMapZoom();
-  }
-}
-// end v1
-
   L.ZoomsliderControl = Zoomslider;
 
 })(L);

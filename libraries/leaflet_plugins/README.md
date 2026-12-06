@@ -6,7 +6,6 @@ The additional Leaflet plugins this module ships with have been forked from:
 
 - License [BSD-2-Clause](https://github.com/kartena/Leaflet.zoomslider/blob/master/LICENSE)
 - by [kartena](https://github.com/kartena)
-- Version 0.7.1
 
 ## Leaflet Coordinates Control
 

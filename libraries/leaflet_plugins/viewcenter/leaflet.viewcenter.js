@@ -49,13 +49,6 @@
     }
   };
 
-// v1 compatibility... Not that I need it. @todo remove
-if (L.version.startsWith('1.')) {
-  // Otherwise no defaults.
-  ViewCenterControl.prototype.options = Object.create(ViewCenterControl.defaultOptions);
-}
-// end v1
-
   L.ViewCenterControl = ViewCenterControl;
 
 })(L);
