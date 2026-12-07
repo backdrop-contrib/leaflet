@@ -15,7 +15,7 @@ function leaflet_field_formatter_info() {
       'label' => t('Leaflet'),
       'field types' => array('geofield'),
       'settings' => array(
-        'leaflet_map' => '',
+        'leaflet_map' => 'OSM Mapnik',
         'height' => 400,
         'popup' => array(
           'show' => '',
