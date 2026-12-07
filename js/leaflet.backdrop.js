@@ -27,7 +27,7 @@
     getSwitchLayer() {
       return this.options.switchLayer;
     }
-  };
+  }
   L.TileLayerZoomSwitch = TileLayerZoomSwitch;
 
   /**
@@ -48,7 +48,7 @@
       }, this);
     }
 
-    _update(e) {
+    _update() {
       var zoom = this._map.getZoom();
       for (let i in this.options.baseLayers) {
         var curBL = this.options.baseLayers[i];
@@ -69,7 +69,7 @@
         }
       }
     }
-  };
+  }
 
   Backdrop.behaviors.leaflet = {
     attach:function (context, backdropSettings) {
@@ -83,7 +83,7 @@
 
         // New setting - defensive handling.
         var popupMinWidth = 50;
-        if (this.map.popupMinWidth !== 'undefined') {
+        if (this.map.popupMinWidth !== undefined) {
           popupMinWidth = this.map.popupMinWidth;
         }
 
@@ -117,7 +117,7 @@
           // keep the reference of first layer
           // Distinguish between "base layers" and "overlays", fallback to "base"
           // in case "layer_type" has not been defined in hook_leaflet_map_info()
-          layer.layer_type = (typeof layer.layer_type === 'undefined') ? 'base' : layer.layer_type;
+          layer.layer_type = (layer.layer_type === undefined) ? 'base' : layer.layer_type;
           // as written in the doc (http://leafletjs.com/examples/layers-control.html)
           // Always add overlays layers when instantiate, and keep track of
           // them for Control.Layers.
@@ -214,15 +214,13 @@
 
           // Center to current position, if module geoip_tokens is available.
           // We get the values via ajax, so there might be a slight delay.
-          if (typeof Backdrop.geoipTokens === 'object') {
-            if (typeof Backdrop.geoipTokens.getData === 'function') {
-              Backdrop.geoipTokens.getData('latlon').done(function (data) {
-                lMap.setView(new L.LatLng(data.latitude, data.longitude), zoom);
-                if (typeof lMap.viewCenterControl === 'object') {
-                  lMap.viewCenterControl.options.vcLatLng = [data.latitude, data.longitude];
-                }
-              });
-            }
+          if (typeof Backdrop.geoipTokens === 'object' && typeof Backdrop.geoipTokens.getData === 'function') {
+            Backdrop.geoipTokens.getData('latlon').done(function (data) {
+              lMap.setView(new L.LatLng(data.latitude, data.longitude), zoom);
+              if (typeof lMap.viewCenterControl === 'object') {
+                lMap.viewCenterControl.options.vcLatLng = [data.latitude, data.longitude];
+              }
+            });
           }
         }
 
@@ -456,10 +454,10 @@
         }
         // override applicable marker defaults
         if (marker.icon.iconSize) {
-          icon.options.iconSize = new L.Point(parseInt(marker.icon.iconSize.x, 10), parseInt(marker.icon.iconSize.y, 10));
+          icon.options.iconSize = new L.Point(this._getInt(marker.icon.iconSize.x), this._getInt(marker.icon.iconSize.y));
         }
         if (marker.icon.iconAnchor && marker.icon.iconAnchor.x && marker.icon.iconAnchor.y) {
-          icon.options.iconAnchor = new L.Point(parseFloat(marker.icon.iconAnchor.x), parseFloat(marker.icon.iconAnchor.y));
+          icon.options.iconAnchor = new L.Point(Number(marker.icon.iconAnchor.x), Number(marker.icon.iconAnchor.y));
         }
         lMarker = new L.Marker(latLng, {icon:icon});
       }
@@ -467,22 +465,22 @@
         const iconOptions = {iconUrl: marker.icon.iconUrl};
         // override applicable marker defaults
         if (marker.icon.iconSize && marker.icon.iconSize.x) {
-          iconOptions.iconSize = new L.Point(parseInt(marker.icon.iconSize.x, 10), parseInt(marker.icon.iconSize.y, 10));
+          iconOptions.iconSize = new L.Point(this._getInt(marker.icon.iconSize.x), this._getInt(marker.icon.iconSize.y));
         }
         if (marker.icon.iconAnchor && marker.icon.iconAnchor.x) {
-          iconOptions.iconAnchor = new L.Point(parseFloat(marker.icon.iconAnchor.x), parseFloat(marker.icon.iconAnchor.y));
+          iconOptions.iconAnchor = new L.Point(Number(marker.icon.iconAnchor.x), Number(marker.icon.iconAnchor.y));
         }
         if (marker.icon.popupAnchor && marker.icon.popupAnchor.x) {
-          iconOptions.popupAnchor = new L.Point(parseFloat(marker.icon.popupAnchor.x), parseFloat(marker.icon.popupAnchor.y));
+          iconOptions.popupAnchor = new L.Point(Number(marker.icon.popupAnchor.x), Number(marker.icon.popupAnchor.y));
         }
         if (marker.icon.shadowUrl !== undefined) {
           iconOptions.shadowUrl = marker.icon.shadowUrl;
         }
         if (marker.icon.shadowSize && marker.icon.shadowSize.x) {
-          iconOptions.shadowSize = new L.Point(parseInt(marker.icon.shadowSize.x, 10), parseInt(marker.icon.shadowSize.y, 10));
+          iconOptions.shadowSize = new L.Point(this._getInt(marker.icon.shadowSize.x), this._getInt(marker.icon.shadowSize.y));
         }
         if (marker.icon.shadowAnchor && marker.icon.shadowAnchor.x) {
-          iconOptions.shadowAnchor = new L.Point(parseInt(marker.icon.shadowAnchor.x, 10), parseInt(marker.icon.shadowAnchor.y, 10));
+          iconOptions.shadowAnchor = new L.Point(this.getInt(marker.icon.shadowAnchor.x), this.getInt(marker.icon.shadowAnchor.y));
         }
         if (marker.icon.zIndexOffset) {
           iconOptions.zIndexOffset = marker.icon.zIndexOffset;
@@ -546,10 +544,10 @@
     create_json:function(json, lMap) {
       let lJSON = new L.GeoJSON(json, {
         onEachFeature:function (feature, layer) {
-          var has_properties = (typeof feature.properties !== 'undefined');
+          const has_properties = (feature.properties !== undefined);
 
           // bind popups
-          if (has_properties && typeof feature.properties.popup !== 'undefined') {
+          if (has_properties && feature.properties.popup !== undefined) {
             layer.bindPopup(feature.properties.popup);
           }
 
@@ -559,11 +557,11 @@
             }
           }
 
-          if (has_properties && typeof feature.properties.style !== 'undefined') {
+          if (has_properties && feature.properties.style !== undefined) {
             layer.setStyle(feature.properties.style);
           }
 
-          if (has_properties && typeof feature.properties.leaflet_id !== 'undefined') {
+          if (has_properties && feature.properties.leaflet_id !== undefined) {
             layer._leaflet_id = feature.properties.leaflet_id;
           }
         }
@@ -585,6 +583,13 @@
       if (lMap.bounds.length > 0) {
         lMap.fitBounds(new L.LatLngBounds(lMap.bounds));
       }
+    },
+    _getInt: function (string) {
+      const number = Number(string);
+      if (isNaN(number)) {
+        return 0;
+      }
+      return Math.trunc(number);
     }
   };
 })(jQuery);
