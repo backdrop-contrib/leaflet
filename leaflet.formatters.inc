@@ -474,6 +474,10 @@ function leaflet_apply_map_settings(array &$map, array &$features, array $map_se
 
       $feat['html_class'] = $settings['icon']['htmlClass'];
       $feat['icon']['iconAnchor'] = $settings['icon']['iconAnchor'];
+      // "0" is a valid value, so we can not use empty() here.
+      if (strlen($settings['icon']['popupAnchor']['x']) > 0) {
+        $feat['icon']['popupAnchor'] = $settings['icon']['popupAnchor'];
+      }
     }
     if ($icon == 'marker') {
       $feat['icon'] = $settings['icon'];
@@ -783,11 +787,6 @@ function leaflet_form_elements($group, array $settings, $options = NULL) {
         '#type' => 'fieldset',
         '#collapsible' => TRUE,
         '#description' => t('The point from which the marker popup opens, relative to the anchor point.'),
-        '#states' => array(
-          'visible' => array(
-            ':input[name="' . $options['path'] . '[icon][iconType]"]' => array('value' => 'marker'),
-          ),
-        ),
       );
       $form_element['popupAnchor']['x'] = array(
         '#title' => t('X'),

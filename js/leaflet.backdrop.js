@@ -459,6 +459,9 @@
         if (marker.icon.iconAnchor && marker.icon.iconAnchor.x && marker.icon.iconAnchor.y) {
           icon.options.iconAnchor = new L.Point(Number(marker.icon.iconAnchor.x), Number(marker.icon.iconAnchor.y));
         }
+        if (marker.icon.popupAnchor && marker.icon.popupAnchor.x) {
+          icon.options.popupAnchor = new L.Point(Number(marker.icon.popupAnchor.x), Number(marker.icon.popupAnchor.y));
+        }
         lMarker = new L.Marker(latLng, {icon:icon});
       }
       else if (marker.icon && marker.icon.iconUrl) {
