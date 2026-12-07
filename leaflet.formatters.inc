@@ -474,8 +474,8 @@ function leaflet_apply_map_settings(array &$map, array &$features, array $map_se
 
       $feat['html_class'] = $settings['icon']['htmlClass'];
       $feat['icon']['iconAnchor'] = $settings['icon']['iconAnchor'];
-      // "0" is a valid value, so we can not use empty() here.
-      if (strlen($settings['icon']['popupAnchor']['x']) > 0) {
+      // "0" is a valid value for "x", so we can not use empty() for it.
+      if (!empty($settings['popup']['show']) && strlen($settings['icon']['popupAnchor']['x']) > 0) {
         $feat['icon']['popupAnchor'] = $settings['icon']['popupAnchor'];
       }
     }
